@@ -1,0 +1,970 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>聖誕奇境 Christmas Wonderland</title>
+
+<style>
+:root {
+  --gold: #f4d58a;
+  --cream: #fff3d7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--cream);
+  font-family: Georgia, "Noto Serif TC", serif;
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    #1c3c55 0%,
+    #0a1b30 48%,
+    #030914 100%
+  );
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.aurora {
+  position: fixed;
+  inset: -25%;
+  pointer-events: none;
+  opacity: .22;
+  filter: blur(60px);
+  background: conic-gradient(
+    from 120deg,
+    transparent,
+    #1e806c66,
+    #b7d6ff22,
+    transparent,
+    #9b6bc944,
+    transparent
+  );
+  animation: aurora 18s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+  to {
+    transform: rotate(22deg) scale(1.15);
+    opacity: .34;
+  }
+}
+
+/* 標題 */
+
+header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 34px 14px 0;
+}
+
+.eyebrow {
+  font: .7rem Arial, sans-serif;
+  letter-spacing: .42em;
+  color: var(--gold);
+}
+
+h1 {
+  font-size: clamp(2rem, 7vw, 4.1rem);
+  font-weight: 400;
+  letter-spacing: .13em;
+  margin: 9px 0;
+  color: #fff4d6;
+  text-shadow: 0 0 25px #f5d88c66;
+}
+
+.subtitle {
+  font-size: clamp(.8rem, 2.5vw, 1rem);
+  letter-spacing: .16em;
+  color: #c8d6e4;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: auto;
+  padding: 0 14px 34px;
+}
+
+/* 聖誕樹場景 */
+
+.scene {
+  height: clamp(430px, 68vh, 610px);
+  min-height: 430px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  perspective: 1000px;
+}
+
+/* 月亮 */
+
+.moon {
+  position: absolute;
+  width: 85px;
+  height: 85px;
+  top: 8%;
+  right: 15%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 32%,
+    #fff9df,
+    #e9d9a9 52%,
+    #b9a875
+  );
+  box-shadow: 0 0 35px #ffe8ad88,
+              0 0 100px #c9d9ff33;
+}
+
+.moon:after {
+  content: "";
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: #10233a;
+  left: 23px;
+  top: -11px;
+}
+
+/* 樹體 */
+
+.tree-wrap {
+  position: relative;
+  width: min(86vw, 470px);
+  height: 94%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  filter: drop-shadow(0 22px 30px #0009);
+}
+
+.tree {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: sway 7s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%, 100% {
+    transform: rotateY(-5deg);
+  }
+  50% {
+    transform: rotateY(5deg);
+  }
+}
+
+/* 樹頂星星 */
+
+.star {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(45px, 9vw, 68px);
+  color: #fff2b3;
+  text-shadow:
+    0 0 9px #fff,
+    0 0 24px #ffda62,
+    0 0 50px #ffb52e;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  to {
+    filter: brightness(1.5);
+    transform: translateX(-50%) scale(1.1);
+  }
+}
+
+/* 四層樹葉 */
+
+.branch {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+
+  border-left: var(--w) solid transparent;
+  border-right: var(--w) solid transparent;
+  border-bottom: var(--h) solid var(--c);
+
+  filter: drop-shadow(0 9px 5px #0005);
+}
+
+.branch:after {
+  content: "";
+  position: absolute;
+  left: calc(var(--w) * -.82);
+  top: calc(var(--h) * -.12);
+  width: calc(var(--w) * 1.64);
+  height: calc(var(--h) * .15);
+  background: linear-gradient(
+    90deg,
+    #062c22,
+    #287858 48%,
+    #0b4934
+  );
+  border-radius: 50%;
+  filter: blur(3px);
+}
+
+.b1 {
+  --w: 94px;
+  --h: 145px;
+  --c: #176447;
+  top: 13%;
+}
+
+.b2 {
+  --w: 150px;
+  --h: 185px;
+  --c: #10543d;
+  top: 27%;
+}
+
+.b3 {
+  --w: 205px;
+  --h: 210px;
+  --c: #0b4936;
+  top: 43%;
+}
+
+.b4 {
+  --w: 245px;
+  --h: 220px;
+  --c: #083c30;
+  top: 59%;
+}
+
+/* 樹幹 */
+
+.trunk {
+  position: absolute;
+  bottom: 1%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 95px;
+  background: linear-gradient(
+    90deg,
+    #4b2417,
+    #9b5a32 45%,
+    #512819
+  );
+  border-radius: 7px 7px 2px 2px;
+}
+
+.skirt {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 210px;
+  height: 25px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    #f1e5c9,
+    #b9a27a 68%,
+    transparent 70%
+  );
+}
+
+/* 裝飾球 */
+
+.ornaments,
+.light-string {
+  position: absolute;
+  inset: 8% 9%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ball {
+  position: absolute;
+  width: clamp(11px, 2.4vw, 19px);
+  height: clamp(11px, 2.4vw, 19px);
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    #fff9df 0 5%,
+    var(--ball) 25%,
+    #421b20 100%
+  );
+
+  box-shadow:
+    inset -3px -4px 5px #0007,
+    0 0 12px var(--ball);
+}
+
+.ball:before {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 4px;
+  left: calc(50% - 2.5px);
+  top: -4px;
+  background: #d6bd78;
+  border-radius: 2px;
+}
+
+/* 閃爍燈光 */
+
+.light {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--light);
+  box-shadow: 0 0 8px 3px var(--light);
+  animation: blink var(--speed) ease-in-out infinite alternate;
+}
+
+@keyframes blink {
+  from {
+    opacity: .3;
+    transform: scale(.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* 禮物 */
+
+.gifts {
+  position: absolute;
+  bottom: 1%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+}
+
+.gift {
+  position: relative;
+  width: 70px;
+  height: 60px;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+
+  background: linear-gradient(
+    110deg,
+    #8f1e35,
+    #d94b5a 48%,
+    #8b1e32
+  );
+
+  box-shadow: 0 10px 16px #0008;
+  transition: transform .25s;
+}
+
+.gift:nth-child(2) {
+  width: 86px;
+  height: 74px;
+  background: linear-gradient(
+    110deg,
+    #a77b2d,
+    #f0cc70 48%,
+    #9d7027
+  );
+}
+
+.gift:nth-child(3) {
+  background: linear-gradient(
+    110deg,
+    #174b70,
+    #3c8eb0 48%,
+    #173d60
+  );
+}
+
+.gift:hover,
+.gift:focus-visible {
+  transform: translateY(-9px) rotate(-3deg);
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.gift:before {
+  content: "";
+  position: absolute;
+  left: 42%;
+  top: 0;
+  width: 15%;
+  height: 100%;
+  background: #f3d88e;
+}
+
+.gift:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 11px;
+  background: #f3d88e;
+}
+
+.bow {
+  position: absolute;
+  left: 50%;
+  top: -19px;
+  transform: translateX(-50%);
+  font-size: 30px;
+  color: #f7df9c;
+  text-shadow: 0 2px 4px #0007;
+}
+
+/* 文字與按鈕 */
+
+.hint {
+  text-align: center;
+  color: #c9d5df;
+  font: .85rem Arial, sans-serif;
+  letter-spacing: .08em;
+  margin: 7px 0 20px;
+}
+
+.controls {
+  text-align: center;
+}
+
+.btn {
+  border: 1px solid #d8bd7a88;
+  background: linear-gradient(135deg, #243d52, #10283c);
+  color: #fff0c8;
+  padding: 11px 19px;
+  border-radius: 999px;
+  font: .9rem Arial, sans-serif;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: #38566c;
+  border-color: var(--gold);
+}
+
+/* 禮物彈窗 */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  place-items: center;
+  background: #020814bb;
+  backdrop-filter: blur(8px);
+  padding: 20px;
+}
+
+.modal.show {
+  display: grid;
+}
+
+.modal-card {
+  max-width: 390px;
+  width: 100%;
+  text-align: center;
+  padding: 32px 24px;
+  border: 1px solid #d8bd7a88;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    145deg,
+    #18344b,
+    #091827
+  );
+
+  box-shadow: 0 20px 70px #000b;
+  animation: pop .3s ease;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-card .icon {
+  font-size: 3rem;
+}
+
+.modal-card h2 {
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: .1em;
+}
+
+.modal-card p {
+  line-height: 1.8;
+  color: #e8e2d2;
+}
+
+footer {
+  text-align: center;
+  color: #9eafbf;
+  font: .7rem Arial, sans-serif;
+  letter-spacing: .14em;
+  padding: 0 10px 25px;
+}
+
+/* 手機版 */
+
+@media(max-width:520px) {
+  header {
+    padding-top: 25px;
+  }
+
+  .scene {
+    height: 470px;
+  }
+
+  .moon {
+    width: 62px;
+    height: 62px;
+    right: 8%;
+  }
+
+  .moon:after {
+    width: 60px;
+    height: 60px;
+  }
+
+  .b1 {
+    --w: 74px;
+    --h: 125px;
+  }
+
+  .b2 {
+    --w: 119px;
+    --h: 155px;
+  }
+
+  .b3 {
+    --w: 160px;
+    --h: 180px;
+  }
+
+  .b4 {
+    --w: 194px;
+    --h: 195px;
+  }
+
+  .gift {
+    width: 59px;
+    height: 52px;
+  }
+
+  .gift:nth-child(2) {
+    width: 73px;
+    height: 64px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="aurora"></div>
+<canvas id="snow"></canvas>
+
+<header>
+  <div class="eyebrow">A season of wonder</div>
+  <h1>聖誕奇境</h1>
+  <div class="subtitle">
+    MAY YOUR DAYS BE MERRY & BRIGHT
+  </div>
+</header>
+
+<main>
+
+<section class="scene">
+
+  <div class="moon"></div>
+
+  <div class="tree-wrap">
+    <div class="tree">
+
+      <div class="star">★</div>
+
+      <div class="branch b1"></div>
+      <div class="branch b2"></div>
+      <div class="branch b3"></div>
+      <div class="branch b4"></div>
+
+      <div class="ornaments" id="ornaments"></div>
+      <div class="light-string" id="lights"></div>
+
+      <div class="trunk"></div>
+
+    </div>
+
+    <div class="skirt"></div>
+  </div>
+
+  <div class="gifts">
+
+    <button class="gift" data-gift="0"
+      aria-label="打開紅色禮物">
+      <span class="bow">♧</span>
+    </button>
+
+    <button class="gift" data-gift="1"
+      aria-label="打開金色禮物">
+      <span class="bow">♧</span>
+    </button>
+
+    <button class="gift" data-gift="2"
+      aria-label="打開藍色禮物">
+      <span class="bow">♧</span>
+    </button>
+
+  </div>
+
+</section>
+
+<p class="hint">
+  ✦ 點擊樹下的禮物，收下一份專屬聖誕祝福 ✦
+</p>
+
+<div class="controls">
+  <button class="btn" id="snowToggle">
+    ❄ 暫停飄雪
+  </button>
+</div>
+
+</main>
+
+<footer>
+  ✦ MADE WITH WARMTH · MERRY CHRISTMAS ✦
+</footer>
+
+<!-- 禮物彈窗 -->
+
+<div class="modal" id="modal"
+  role="dialog" aria-modal="true">
+
+  <div class="modal-card">
+
+    <div class="icon" id="modalIcon">🎁</div>
+
+    <h2 id="modalTitle">一份聖誕祝福</h2>
+
+    <p id="modalText"></p>
+
+    <button class="btn" id="closeModal">
+      收下祝福
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+// ===================================
+// 1. 裝飾球
+// ===================================
+
+const ballRoot = document.getElementById("ornaments");
+
+const colors = [
+  "#d8ad4c",
+  "#b82e49",
+  "#dce6e5",
+  "#3985a0",
+  "#f1d28a"
+];
+
+const positions = [
+  [42,10],[58,18],[30,25],[70,31],
+  [47,35],[19,42],[81,46],[37,52],
+  [62,57],[25,65],[73,68],[46,75],
+  [13,79],[87,82],[57,88],[34,92]
+];
+
+positions.forEach(([x,y],i) => {
+
+  const b = document.createElement("i");
+
+  b.className = "ball";
+
+  b.style.left = x + "%";
+  b.style.top = y + "%";
+
+  b.style.setProperty(
+    "--ball",
+    colors[i % colors.length]
+  );
+
+  ballRoot.appendChild(b);
+
+});
+
+
+// ===================================
+// 2. 聖誕燈光
+// ===================================
+
+const lightRoot = document.getElementById("lights");
+
+for(let i=0;i<34;i++){
+
+  const l = document.createElement("i");
+
+  l.className = "light";
+
+  l.style.left = (12 + (i*23%77)) + "%";
+  l.style.top = (12 + (i*37%77)) + "%";
+
+  l.style.setProperty(
+    "--light",
+    ["#ffe38a","#ff6d79","#8de6d0","#a7caff"][i%4]
+  );
+
+  l.style.setProperty(
+    "--speed",
+    (1.1 + (i%5)*.35) + "s"
+  );
+
+  l.style.animationDelay = i*.13 + "s";
+
+  lightRoot.appendChild(l);
+
+}
+
+
+// ===================================
+// 3. Canvas 動態飄雪
+// ===================================
+
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+let flakes = [];
+let snowOn = true;
+let w = 0;
+let h = 0;
+
+function resize(){
+
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+
+  w = innerWidth;
+  h = innerHeight;
+
+  canvas.width = w*dpr;
+  canvas.height = h*dpr;
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  flakes = Array.from(
+    {length:Math.min(150,Math.floor(w/7))},
+    () => ({
+      x:Math.random()*w,
+      y:Math.random()*h,
+      r:Math.random()*2.3+.5,
+      s:Math.random()*.8+.35,
+      dr:Math.random()*1.1-.55,
+      a:Math.random()*.65+.2
+    })
+  );
+
+}
+
+function animateSnow(){
+
+  ctx.clearRect(0,0,w,h);
+
+  if(snowOn){
+
+    for(const f of flakes){
+
+      ctx.beginPath();
+
+      ctx.fillStyle =
+        `rgba(255,255,255,${f.a})`;
+
+      ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+
+      ctx.fill();
+
+      f.y += f.s;
+      f.x += f.dr + Math.sin(f.y*.008)*.25;
+
+      if(f.y > h+5){
+        f.y = -5;
+        f.x = Math.random()*w;
+      }
+
+      if(f.x > w+5) f.x = -5;
+      if(f.x < -5) f.x = w+5;
+
+    }
+
+  }
+
+  requestAnimationFrame(animateSnow);
+
+}
+
+addEventListener("resize",resize);
+
+resize();
+animateSnow();
+
+
+// ===================================
+// 4. 飄雪開關
+// ===================================
+
+document.getElementById("snowToggle")
+.addEventListener("click",e=>{
+
+  snowOn = !snowOn;
+
+  e.currentTarget.textContent =
+    snowOn
+    ? "❄ 暫停飄雪"
+    : "❄ 開啟飄雪";
+
+});
+
+
+// ===================================
+// 5. 禮物祝福內容
+// ===================================
+
+const wishes = [
+
+  [
+    "❤️",
+    "願望成真",
+    "願你在新的一年，勇敢追逐喜歡的事物，所有努力都慢慢開花結果。"
+  ],
+
+  [
+    "✨",
+    "閃耀時刻",
+    "願每個平凡的日子都有小小驚喜，願你被溫柔以待，也有力量照亮別人。"
+  ],
+
+  [
+    "🎄",
+    "平安喜樂",
+    "願你和重要的人都健康平安，心中有光，生活有期待。"
+  ]
+
+];
+
+
+// ===================================
+// 6. 點擊禮物
+// ===================================
+
+const modal = document.getElementById("modal");
+
+document.querySelectorAll(".gift")
+.forEach(btn=>{
+
+  btn.addEventListener("click",()=>{
+
+    const item = wishes[Number(btn.dataset.gift)];
+
+    document.getElementById("modalIcon").textContent =
+      item[0];
+
+    document.getElementById("modalTitle").textContent =
+      item[1];
+
+    document.getElementById("modalText").textContent =
+      item[2];
+
+    modal.classList.add("show");
+
+    document.getElementById("closeModal").focus();
+
+  });
+
+});
+
+
+// ===================================
+// 7. 關閉彈窗
+// ===================================
+
+function closeModal(){
+
+  modal.classList.remove("show");
+
+}
+
+document.getElementById("closeModal")
+.addEventListener("click",closeModal);
+
+modal.addEventListener("click",e=>{
+
+  if(e.target === modal){
+    closeModal();
+  }
+
+});
+
+addEventListener("keydown",e=>{
+
+  if(e.key === "Escape"){
+    closeModal();
+  }
+
+});
+
+</script>
+
+</body>
+</html>
